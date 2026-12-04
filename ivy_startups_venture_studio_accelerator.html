@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ivy Startups — Venture Studio & Accelerator | Taipei • Tokyo • U.S.</title>
+  <meta name="description" content="Ivy Startups is a venture studio and accelerator helping founders build and scale world-changing companies, with deep roots in Japan and the U.S. Apply or co-found with us." />
+
+  <!-- Fonts: Plus Jakarta Sans, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            alabaster: '#FAFAF9',
+            obsidian: '#0B0D0E',
+            hairline: '#E5E5E3',
+            hairlineDark: '#1F2426',
+            ivy: {
+              400: '#64947F',
+              500: '#497562',
+              600: '#3D6453',
+              700: '#2E5242',
+              800: '#065F46',
+              900: '#064E3B',
+            }
+          },
+          letterSpacing: {
+            tightest: '-0.04em',
+            tighter: '-0.03em',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAFAF9;
+      color: #0B0D0E;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle draft slot styling that can be toggled off for a clean production preview */
+    .draft-slot {
+      border: 1px dashed rgba(73, 117, 98, 0.55);
+      background-color: rgba(73, 117, 98, 0.045);
+      transition: all 0.25s ease;
+    }
+    .draft-slot:hover {
+      border-color: #497562;
+      background-color: rgba(73, 117, 98, 0.09);
+    }
+
+    .draft-slot-dark {
+      border: 1px dashed rgba(100, 148, 127, 0.45);
+      background-color: rgba(73, 117, 98, 0.08);
+      transition: all 0.25s ease;
+    }
+    .draft-slot-dark:hover {
+      border-color: #64947F;
+      background-color: rgba(73, 117, 98, 0.16);
+    }
+
+    body.hide-draft-slots .draft-slot,
+    body.hide-draft-slots .draft-slot-dark {
+      border-color: transparent !important;
+      background-color: transparent !important;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+    }
+    body.hide-draft-slots .draft-badge {
+      display: none !important;
+    }
+
+    /* Smooth editorial reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Interactive Pillar Row Hover / Active state */
+    .pillar-row {
+      transition: background-color 0.25s ease, padding-left 0.25s ease;
+    }
+    .pillar-row.active-pillar {
+      background-color: rgba(73, 117, 98, 0.04);
+    }
+  </style>
+</head>
+<body class="selection:bg-ivy-500 selection:text-white overflow-x-hidden">
+
+  <!-- ULTRA-CLEAN STICKY HEADER -->
+  <header class="sticky top-0 z-40 bg-alabaster/85 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14">
+      <div class="flex items-center justify-between h-24">
+        <!-- 2x Enlarged Transparent-Background Geometric Faceted Ivy Leaf SVG + Wordmark -->
+        <a href="#" class="flex items-center gap-4 group focus:outline-none">
+          <div class="w-16 h-16 flex items-center justify-center shrink-0">
+            <svg class="w-full h-full text-ivy-500 group-hover:text-ivy-600 transition-colors" viewBox="0 0 120 124" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ivy Startups Logo">
+              <g stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+                <polygon points="60,10 43,43 60,57" />
+                <polygon points="60,10 77,43 60,57" />
+                <polygon points="43,43 18,47 60,67 60,57" />
+                <polygon points="18,47 32,76 60,76 60,67" />
+                <polygon points="77,43 102,47 60,67 60,57" />
+                <polygon points="102,47 88,76 60,76 60,67" />
+                <polygon points="32,76 26,90 60,76" />
+                <polygon points="26,90 48,89 60,76" />
+                <polygon points="88,76 94,90 60,76" />
+                <polygon points="94,90 72,89 60,76" />
+                <polygon points="60,76 58,95 50,106 55,110 62,96 60,76" />
+              </g>
+            </svg>
+          </div>
+          <span class="font-display font-bold text-xl tracking-tight text-obsidian">
+            IVY STARTUPS
+          </span>
+        </a>
+
+        <!-- 3 Clean Navigation Links -->
+        <nav class="hidden md:flex items-center gap-10 text-sm font-medium text-neutral-600">
+          <a href="#model" class="hover:text-obsidian transition-colors">Model</a>
+          <a href="#markets" class="hover:text-obsidian transition-colors">Markets</a>
+          <a href="#story" class="hover:text-obsidian transition-colors">Story</a>
+        </nav>
+
+        <!-- Subtle Draft Toggle + One Sharp Primary CTA -->
+        <div class="flex items-center gap-4 sm:gap-6">
+          <button id="toggleDraftBtn" type="button" class="hidden sm:inline-flex items-center gap-2 text-xs font-mono text-neutral-500 hover:text-obsidian transition cursor-pointer" title="Toggle dashed outlines around [bracketed] draft items">
+            <span id="draftDot" class="w-2 h-2 rounded-full bg-ivy-500"></span>
+            <span>Draft Slots</span>
+          </button>
+
+          <button onclick="openModal('Apply to the Accelerator')" class="px-6 py-3 rounded-full bg-obsidian hover:bg-ivy-600 text-white font-medium text-sm transition-colors cursor-pointer">
+            Apply
+          </button>
+
+          <button id="mobileMenuBtn" aria-label="Menu" class="md:hidden p-2 text-obsidian">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 8h16M4 16h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Minimal Mobile Nav -->
+    <div id="mobileMenu" class="hidden md:hidden bg-alabaster border-b border-hairline px-6 py-6 space-y-4">
+      <a href="#model" class="mobile-link block text-lg font-display font-semibold text-obsidian">Model</a>
+      <a href="#markets" class="mobile-link block text-lg font-display font-semibold text-obsidian">Markets</a>
+      <a href="#story" class="mobile-link block text-lg font-display font-semibold text-obsidian">Story</a>
+      <button id="mobileDraftBtn" type="button" class="pt-2 inline-flex items-center gap-2 text-xs font-mono text-neutral-500">
+        <span id="mobileDraftDot" class="w-2 h-2 rounded-full bg-ivy-500"></span>
+        <span>Toggle Draft Slots</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 1. HERO SECTION — MONUMENTAL & UNCLUTTERED -->
+  <section class="relative bg-alabaster border-b border-hairline overflow-hidden">
+    <!-- Large Sculptural Geometric Faceted Ivy Leaf Watermark (Transparent Background) -->
+    <div class="hidden md:block absolute -right-28 lg:-right-12 top-1/2 -translate-y-1/2 w-[780px] lg:w-[920px] h-[780px] lg:h-[920px] text-ivy-500/[0.085] pointer-events-none select-none" aria-hidden="true">
+      <svg class="w-full h-full" viewBox="0 0 120 124" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g stroke="currentColor" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round">
+          <polygon points="60,10 43,43 60,57" />
+          <polygon points="60,10 77,43 60,57" />
+          <polygon points="43,43 18,47 60,67 60,57" />
+          <polygon points="18,47 32,76 60,76 60,67" />
+          <polygon points="77,43 102,47 60,67 60,57" />
+          <polygon points="102,47 88,76 60,76 60,67" />
+          <polygon points="32,76 26,90 60,76" />
+          <polygon points="26,90 48,89 60,76" />
+          <polygon points="88,76 94,90 60,76" />
+          <polygon points="94,90 72,89 60,76" />
+          <polygon points="60,76 58,95 50,106 55,110 62,96 60,76" />
+        </g>
+      </svg>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 pt-24 pb-28 sm:pt-36 sm:pb-40 lg:pt-44 lg:pb-48">
+      <div class="max-w-4xl">
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-ivy-600 mb-8">
+          Venture Studio &amp; Accelerator — Taipei • Tokyo • U.S.
+        </p>
+
+        <h1 class="font-display font-extrabold text-5xl sm:text-7xl lg:text-[86px] text-obsidian tracking-tightest leading-[1.02] mb-10">
+          Founders change the world.
+          <span class="block text-ivy-500 mt-1">We help them do it.</span>
+        </h1>
+
+        <p class="text-xl sm:text-2xl text-neutral-600 font-normal leading-relaxed max-w-2xl mb-12">
+          We bring capital, operators and unrivaled access to the world's biggest markets to founders building something extraordinary.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 sm:gap-5">
+          <button onclick="openModal('Apply to the Accelerator')" class="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-obsidian hover:bg-ivy-600 text-white font-medium text-base transition-colors cursor-pointer">
+            <span>Apply to Our Accelerator</span>
+            <span aria-hidden="true">→</span>
+          </button>
+
+          <a href="#model" class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-transparent hover:bg-neutral-200/60 text-obsidian font-medium text-base border border-neutral-300 transition-colors">
+            <span>Build With Us</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. WHY WE EXIST — EDITORIAL STATEMENT LAYOUT -->
+  <section class="py-28 md:py-40 bg-white border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 reveal">
+      <p class="font-mono text-xs uppercase tracking-[0.2em] text-neutral-400 mb-12">
+        01 — Why We Exist
+      </p>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start">
+        <!-- Left Lead Statement -->
+        <div class="lg:col-span-6">
+          <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-[44px] text-obsidian tracking-tighter leading-[1.14]">
+            Every world-changing company starts the same way: one founder who refuses to settle for the world as it is.
+          </h2>
+        </div>
+
+        <!-- Right Concise Editorial Paragraphs -->
+        <div class="lg:col-span-6 space-y-8 text-lg sm:text-xl text-neutral-600 leading-[1.7] max-w-2xl">
+          <p>
+            But great ideas aren't enough. Between a promising startup and a company that matters sit the hardest things to find: the right customers, the right partners, the right people, and the right door at the right moment.
+          </p>
+          <p class="text-obsidian font-medium">
+            That is what we do. We back founders with the capital, hands-on support and relationships they need to go further than they could alone.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. TWO WAYS TO BUILD WITH US — ARCHITECTURAL 2-COLUMN SPLIT -->
+  <section id="model" class="py-28 md:py-40 bg-alabaster border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 reveal">
+      <div class="max-w-3xl mb-20">
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-neutral-400 mb-4">
+          02 — Model
+        </p>
+        <h2 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-obsidian tracking-tighter leading-[1.08]">
+          Two Ways to Build With Us
+        </h2>
+      </div>
+
+      <!-- Clean Architectural Hairline Split (No boxy shadows or cluttered tags) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 border-t border-hairline">
+        
+        <!-- Track 01: Accelerator -->
+        <div class="pt-12 pb-12 lg:pr-16 lg:border-r border-b lg:border-b-0 border-hairline flex flex-col justify-between">
+          <div>
+            <div class="flex items-baseline justify-between mb-8">
+              <span class="font-display font-extrabold text-5xl sm:text-6xl text-ivy-500/35 tracking-tightest">01</span>
+              <span class="font-mono text-xs uppercase tracking-[0.2em] text-neutral-500">Accelerator</span>
+            </div>
+
+            <h3 class="font-display font-bold text-3xl sm:text-4xl text-obsidian tracking-tight mb-6">
+              Bring us your company
+            </h3>
+
+            <p class="text-lg text-neutral-600 leading-[1.7] max-w-xl mb-12">
+              You have a startup, or the start of one. We work alongside you to scale it, connecting you with the capital, customers, partners and talent that turn momentum into growth.
+            </p>
+          </div>
+
+          <div>
+            <button onclick="openModal('Apply to the Accelerator')" class="group inline-flex items-center gap-3 font-display font-bold text-lg text-obsidian hover:text-ivy-600 transition-colors cursor-pointer">
+              <span class="border-b-2 border-obsidian group-hover:border-ivy-600 pb-1">Apply to the Accelerator</span>
+              <span class="transition-transform group-hover:translate-x-1.5">→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Track 02: Venture Studio -->
+        <div class="pt-12 pb-4 lg:pb-12 lg:pl-16 flex flex-col justify-between">
+          <div>
+            <div class="flex items-baseline justify-between mb-8">
+              <span class="font-display font-extrabold text-5xl sm:text-6xl text-ivy-500/35 tracking-tightest">02</span>
+              <span class="font-mono text-xs uppercase tracking-[0.2em] text-neutral-500">Venture Studio</span>
+            </div>
+
+            <h3 class="font-display font-bold text-3xl sm:text-4xl text-obsidian tracking-tight mb-6">
+              Build something new with us
+            </h3>
+
+            <p class="text-lg text-neutral-600 leading-[1.7] max-w-xl mb-12">
+              Some of the best companies begin with a problem someone can't stop thinking about. We develop our own ideas, then assemble the founding team, funding and first customers to bring them to life. If you want to co-found from day one, we want to meet you.
+            </p>
+          </div>
+
+          <div>
+            <button onclick="openModal('Co-Found With Us')" class="group inline-flex items-center gap-3 font-display font-bold text-lg text-obsidian hover:text-ivy-600 transition-colors cursor-pointer">
+              <span class="border-b-2 border-obsidian group-hover:border-ivy-600 pb-1">Co-Found With Us</span>
+              <span class="transition-transform group-hover:translate-x-1.5">→</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. OUR UNFAIR ADVANTAGE — CROSS-BORDER ARCHITECTURE + INTERACTIVE MARKET FOCUS -->
+  <section id="markets" class="py-28 md:py-40 bg-white border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 reveal">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-end mb-20">
+        <div class="lg:col-span-7">
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-neutral-400 mb-4">
+            03 — Our Unfair Advantage
+          </p>
+          <h2 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-obsidian tracking-tighter leading-[1.08]">
+            You don't start from zero in these markets. You start with us.
+          </h2>
+        </div>
+
+        <div class="lg:col-span-5">
+          <p class="text-lg text-neutral-600 leading-[1.7]">
+            Scaling a company means winning in new markets, and the right introductions and local knowledge can save years. Our team has deep roots in two of the largest and most influential markets in the world.
+          </p>
+        </div>
+      </div>
+
+      <!-- Minimalist Architectural Route Graphic + Interactive Market Switcher -->
+      <div class="border-t border-b border-hairline py-8 mb-16 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <!-- Custom Minimalist SVG Route Diagram -->
+        <div class="flex items-center gap-4 sm:gap-6 font-mono text-xs tracking-wider">
+          <span class="font-semibold text-obsidian">TAIPEI</span>
+          <svg class="w-24 sm:w-36 h-4 text-ivy-500" viewBox="0 0 140 16" fill="none">
+            <line x1="0" y1="8" x2="132" y2="8" stroke="currentColor" stroke-width="1.25" stroke-dasharray="3 3" />
+            <circle cx="4" cy="8" r="3" fill="currentColor" />
+            <polygon points="132,4 140,8 132,12" fill="currentColor" />
+          </svg>
+          <span class="text-ivy-600 font-semibold">TOKYO &amp; UNITED STATES</span>
+        </div>
+
+        <!-- Clean Filter Tabs -->
+        <div class="inline-flex items-center gap-2 bg-alabaster p-1 rounded-full border border-hairline">
+          <button onclick="setMarketView('both')" id="mkt-both" class="mkt-btn px-4 py-1.5 rounded-full text-xs font-mono font-medium bg-obsidian text-white transition cursor-pointer">
+            Both Markets
+          </button>
+          <button onclick="setMarketView('japan')" id="mkt-japan" class="mkt-btn px-4 py-1.5 rounded-full text-xs font-mono font-medium text-neutral-600 hover:text-obsidian transition cursor-pointer">
+            Japan
+          </button>
+          <button onclick="setMarketView('us')" id="mkt-us" class="mkt-btn px-4 py-1.5 rounded-full text-xs font-mono font-medium text-neutral-600 hover:text-obsidian transition cursor-pointer">
+            The United States
+          </button>
+        </div>
+      </div>
+
+      <!-- Market Columns with Generous Whitespace -->
+      <div id="marketGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20 mb-16">
+        <!-- Japan -->
+        <div id="col-japan" class="transition-all duration-300">
+          <div class="font-mono text-xs uppercase tracking-[0.2em] text-ivy-600 mb-4">01 / EAST ASIA</div>
+          <h3 class="font-display font-bold text-3xl sm:text-4xl text-obsidian tracking-tight mb-5">
+            Japan
+          </h3>
+          <p class="text-lg sm:text-xl text-neutral-600 leading-[1.7] max-w-xl">
+            A global centre of technology, manufacturing and enterprise, and a market built on trust and relationships. We know how business gets done there and who to talk to.
+          </p>
+        </div>
+
+        <!-- The United States -->
+        <div id="col-us" class="transition-all duration-300">
+          <div class="font-mono text-xs uppercase tracking-[0.2em] text-ivy-600 mb-4">02 / NORTH AMERICA</div>
+          <h3 class="font-display font-bold text-3xl sm:text-4xl text-obsidian tracking-tight mb-5">
+            The United States
+          </h3>
+          <p class="text-lg sm:text-xl text-neutral-600 leading-[1.7] max-w-xl">
+            The world's deepest pool of customers, talent and capital. We help founders enter with a plan, a network and a team behind them.
+          </p>
+        </div>
+      </div>
+
+      <!-- Closing Line + Subtle Draft Slot for Credentials -->
+      <div class="pt-10 border-t border-hairline flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+        <p class="font-display font-semibold text-xl sm:text-2xl text-obsidian max-w-xl">
+          When you build with Ivy Startups, you don't start from zero in these markets. You start with us.
+        </p>
+
+        <div class="draft-slot rounded-xl px-5 py-4 max-w-xl">
+          <span class="draft-badge block font-mono text-[10px] uppercase tracking-widest text-ivy-600 mb-1">Open Proof Slot</span>
+          <p class="font-mono text-xs text-neutral-700 leading-relaxed">
+            [Add specifics here: years of experience, companies, institutions or partners that demonstrate your Japan and U.S. networks.]
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. HOW WE HELP — SLEEK NUMBERED EDITORIAL INDEX (Bending Spoons / Idealab Style) -->
+  <section class="py-28 md:py-40 bg-alabaster border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 reveal">
+      <div class="max-w-3xl mb-16">
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-neutral-400 mb-4">
+          04 — Capabilities
+        </p>
+        <h2 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-obsidian tracking-tighter leading-[1.08]">
+          How We Help
+        </h2>
+      </div>
+
+      <!-- Clean Hairline Numbered Index -->
+      <div class="border-t border-hairline divide-y divide-hairline">
+        
+        <!-- 01 Capital -->
+        <div class="pillar-row py-8 sm:py-10 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-10 items-baseline">
+          <div class="md:col-span-4 flex items-baseline gap-6">
+            <span class="font-mono text-xs text-ivy-600">01</span>
+            <h3 class="font-display font-bold text-2xl sm:text-3xl text-obsidian tracking-tight">Capital</h3>
+          </div>
+          <div class="md:col-span-8">
+            <div class="draft-slot rounded-lg px-4 py-3 inline-block max-w-2xl">
+              <p class="font-mono text-sm text-neutral-700 leading-relaxed">
+                [Describe your funding model: investment, co-investment, access to investors, or a mix.]
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 02 Operators -->
+        <div class="pillar-row py-8 sm:py-10 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-10 items-baseline">
+          <div class="md:col-span-4 flex items-baseline gap-6">
+            <span class="font-mono text-xs text-ivy-600">02</span>
+            <h3 class="font-display font-bold text-2xl sm:text-3xl text-obsidian tracking-tight">Operators</h3>
+          </div>
+          <div class="md:col-span-8">
+            <p class="text-lg text-neutral-600 leading-[1.65] max-w-2xl">
+              Hands-on help with product, hiring, fundraising and operations from people who have built before.
+            </p>
+          </div>
+        </div>
+
+        <!-- 03 Market access -->
+        <div class="pillar-row py-8 sm:py-10 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-10 items-baseline">
+          <div class="md:col-span-4 flex items-baseline gap-6">
+            <span class="font-mono text-xs text-ivy-600">03</span>
+            <h3 class="font-display font-bold text-2xl sm:text-3xl text-obsidian tracking-tight">Market access</h3>
+          </div>
+          <div class="md:col-span-8">
+            <p class="text-lg text-neutral-600 leading-[1.65] max-w-2xl">
+              Warm introductions to customers, partners and investors in Japan, the U.S. and beyond.
+            </p>
+          </div>
+        </div>
+
+        <!-- 04 Go-to-market -->
+        <div class="pillar-row py-8 sm:py-10 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-10 items-baseline">
+          <div class="md:col-span-4 flex items-baseline gap-6">
+            <span class="font-mono text-xs text-ivy-600">04</span>
+            <h3 class="font-display font-bold text-2xl sm:text-3xl text-obsidian tracking-tight">Go-to-market</h3>
+          </div>
+          <div class="md:col-span-8">
+            <p class="text-lg text-neutral-600 leading-[1.65] max-w-2xl">
+              Practical guidance on entering new markets, from positioning and pricing to regulation and culture.
+            </p>
+          </div>
+        </div>
+
+        <!-- 05 Community -->
+        <div class="pillar-row py-8 sm:py-10 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-10 items-baseline">
+          <div class="md:col-span-4 flex items-baseline gap-6">
+            <span class="font-mono text-xs text-ivy-600">05</span>
+            <h3 class="font-display font-bold text-2xl sm:text-3xl text-obsidian tracking-tight">Community</h3>
+          </div>
+          <div class="md:col-span-8">
+            <p class="text-lg text-neutral-600 leading-[1.65] max-w-2xl">
+              A network of ambitious founders, mentors and builders who push each other further.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. WHO WE'RE LOOKING FOR — FULL-BLEED OBSIDIAN DARK BAND -->
+  <section class="py-28 md:py-40 bg-obsidian text-white border-b border-hairlineDark">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 reveal">
+      <div class="max-w-3xl mb-20">
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-ivy-400 mb-4">
+          05 — Founder Criteria
+        </p>
+        <h2 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-white tracking-tighter leading-[1.08] mb-6">
+          Who We're Looking For
+        </h2>
+        <p class="text-xl sm:text-2xl text-neutral-400">
+          Founders with real ambition who:
+        </p>
+      </div>
+
+      <!-- Three Oversized Numbered Rows Separated by 1px Hairlines -->
+      <div class="border-t border-hairlineDark divide-y divide-hairlineDark mb-20">
+        <div class="py-9 sm:py-12 flex flex-col sm:flex-row sm:items-baseline gap-4 sm:gap-12">
+          <span class="font-mono text-sm text-ivy-400 shrink-0">01</span>
+          <p class="font-display font-bold text-2xl sm:text-4xl text-white tracking-tight leading-snug">
+            are building something they believe the world needs,
+          </p>
+        </div>
+
+        <div class="py-9 sm:py-12 flex flex-col sm:flex-row sm:items-baseline gap-4 sm:gap-12">
+          <span class="font-mono text-sm text-ivy-400 shrink-0">02</span>
+          <p class="font-display font-bold text-2xl sm:text-4xl text-white tracking-tight leading-snug">
+            are ready to compete far beyond their home market,
+          </p>
+        </div>
+
+        <div class="py-9 sm:py-12 flex flex-col sm:flex-row sm:items-baseline gap-4 sm:gap-12">
+          <span class="font-mono text-sm text-ivy-400 shrink-0">03</span>
+          <p class="font-display font-bold text-2xl sm:text-4xl text-white tracking-tight leading-snug">
+            would rather move fast and learn than wait for perfect.
+          </p>
+        </div>
+      </div>
+
+      <!-- Punchy Closing Conviction Statement -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-8 pt-4">
+        <p class="text-xl sm:text-2xl text-neutral-200 font-normal leading-relaxed max-w-2xl">
+          <span class="text-white font-semibold">No finished product? No problem.</span> We care about conviction, resourcefulness and the drive to see it through.
+        </p>
+
+        <button onclick="openModal('Pitch Us an Idea')" class="shrink-0 inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-ivy-500 hover:bg-ivy-400 text-white font-medium text-base transition-colors cursor-pointer">
+          <span>Pitch Us an Idea</span>
+          <span>→</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. OUR STORY — FOCUSED EDITORIAL COLUMN + MINIMALIST 3-STEP MILESTONE STRIP -->
+  <section id="story" class="py-28 md:py-40 bg-white border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 reveal">
+      <div class="max-w-3xl mb-16">
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-neutral-400 mb-4">
+          06 — Our Story
+        </p>
+        <h2 class="font-display font-bold text-4xl sm:text-5xl text-obsidian tracking-tighter leading-[1.12]">
+          Ivy Startups began with a simple idea: put founders in a room together.
+        </h2>
+      </div>
+
+      <!-- Minimalist 3-Step Horizontal Milestone Strip -->
+      <div class="grid grid-cols-1 md:grid-cols-3 border-t border-b border-hairline divide-y md:divide-y-0 md:divide-x divide-hairline mb-20">
+        <div class="py-6 md:pr-8">
+          <div class="font-mono text-xs text-ivy-600 mb-1">SEP 2025 · TAIPEI</div>
+          <div class="font-display font-bold text-lg text-obsidian">Monthly Pitch Rooms</div>
+        </div>
+        <div class="py-6 md:px-8">
+          <div class="font-mono text-xs text-ivy-600 mb-1">TRACTION</div>
+          <div class="font-display font-bold text-lg text-obsidian">50+ Startups Met</div>
+        </div>
+        <div class="py-6 md:pl-8">
+          <div class="font-mono text-xs text-ivy-600 mb-1">TODAY</div>
+          <div class="font-display font-bold text-lg text-obsidian">Accelerator + Studio</div>
+        </div>
+      </div>
+
+      <!-- Magazine-Style Reading Column (max-w-2xl) -->
+      <div class="max-w-2xl space-y-8 text-lg sm:text-xl text-neutral-600 leading-[1.75]">
+        <p>
+          In September 2025, three Columbia University alumni started hosting a monthly startup networking event in Taipei. Each month, Taiwanese startups were invited to pitch, and the room filled with founders, builders and supporters.
+        </p>
+        <p>
+          After meeting more than 50 startups, one thing was clear: the talent and ambition were there, but these founders needed more than a stage. They needed a partner who would roll up their sleeves and help them scale.
+        </p>
+        <p>
+          So we became that partner. And along the way, we found ideas of our own that we couldn't stop thinking about. Today, we do both: we help founders scale what they have built, and we build new companies from scratch.
+        </p>
+        <p class="font-display font-semibold text-2xl text-obsidian pt-2">
+          We are just getting started, and we'd like you to be part of it.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. THE TEAM — BORDERLESS EDITORIAL PORTRAIT CARDS -->
+  <section id="team" class="py-28 md:py-40 bg-alabaster border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 reveal">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-20">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-neutral-400 mb-4">
+            07 — The Team
+          </p>
+          <h2 class="font-display font-bold text-4xl sm:text-5xl text-obsidian tracking-tighter">
+            Founding Partners
+          </h2>
+        </div>
+        <p class="font-mono text-xs uppercase tracking-widest text-neutral-500">
+          Columbia University Alumni
+        </p>
+      </div>
+
+      <!-- 3 Borderless Editorial Portrait Columns -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16">
+        
+        <!-- Founder 1 -->
+        <div>
+          <div class="aspect-[4/5] w-full bg-neutral-200/75 mb-7 flex flex-col items-center justify-center text-neutral-400">
+            <svg class="w-16 h-16 stroke-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+            </svg>
+            <span class="font-mono text-[11px] uppercase tracking-widest mt-3 text-neutral-500">Photo</span>
+          </div>
+          <div class="draft-slot rounded-lg p-3.5">
+            <p class="font-mono text-sm text-obsidian leading-relaxed">
+              [Founder 1: name, photo, one-line bio]
+            </p>
+          </div>
+        </div>
+
+        <!-- Founder 2 -->
+        <div>
+          <div class="aspect-[4/5] w-full bg-neutral-200/75 mb-7 flex flex-col items-center justify-center text-neutral-400">
+            <svg class="w-16 h-16 stroke-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+            </svg>
+            <span class="font-mono text-[11px] uppercase tracking-widest mt-3 text-neutral-500">Photo</span>
+          </div>
+          <div class="draft-slot rounded-lg p-3.5">
+            <p class="font-mono text-sm text-obsidian leading-relaxed">
+              [Founder 2: name, photo, one-line bio]
+            </p>
+          </div>
+        </div>
+
+        <!-- Founder 3 -->
+        <div>
+          <div class="aspect-[4/5] w-full bg-neutral-200/75 mb-7 flex flex-col items-center justify-center text-neutral-400">
+            <svg class="w-16 h-16 stroke-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+            </svg>
+            <span class="font-mono text-[11px] uppercase tracking-widest mt-3 text-neutral-500">Photo</span>
+          </div>
+          <div class="draft-slot rounded-lg p-3.5">
+            <p class="font-mono text-sm text-obsidian leading-relaxed">
+              [Founder 3: name, photo, one-line bio]
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. CLOSING CALL TO ACTION — DRAMATIC OBSIDIAN & LARGE SCULPTURAL IVY MARK -->
+  <section class="py-32 md:py-44 bg-obsidian text-white relative overflow-hidden">
+    <!-- Large Transparent Geometric Faceted Ivy Leaf Mark -->
+    <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[760px] sm:w-[900px] h-[760px] sm:h-[900px] text-ivy-500/[0.09] pointer-events-none select-none" aria-hidden="true">
+      <svg class="w-full h-full" viewBox="0 0 120 124" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g stroke="currentColor" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round">
+          <polygon points="60,10 43,43 60,57" />
+          <polygon points="60,10 77,43 60,57" />
+          <polygon points="43,43 18,47 60,67 60,57" />
+          <polygon points="18,47 32,76 60,76 60,67" />
+          <polygon points="77,43 102,47 60,67 60,57" />
+          <polygon points="102,47 88,76 60,76 60,67" />
+          <polygon points="32,76 26,90 60,76" />
+          <polygon points="26,90 48,89 60,76" />
+          <polygon points="88,76 94,90 60,76" />
+          <polygon points="94,90 72,89 60,76" />
+          <polygon points="60,76 58,95 50,106 55,110 62,96 60,76" />
+        </g>
+      </svg>
+    </div>
+
+    <div class="relative max-w-5xl mx-auto px-6 sm:px-10 lg:px-14 text-center reveal">
+      <h2 class="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl text-white tracking-tightest leading-[1.05] mb-12">
+        The next great company is already out there.
+        <span class="block text-ivy-400 mt-2">Let's build it together.</span>
+      </h2>
+
+      <!-- Three Clean CTAs -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4">
+        <button onclick="openModal('Apply to the Accelerator')" class="px-8 py-4 rounded-full bg-ivy-500 hover:bg-ivy-400 text-white font-medium text-base transition-colors cursor-pointer">
+          Apply to the Accelerator
+        </button>
+
+        <button onclick="openModal('Pitch Us an Idea')" class="px-8 py-4 rounded-full bg-white hover:bg-neutral-200 text-obsidian font-medium text-base transition-colors cursor-pointer">
+          Pitch Us an Idea
+        </button>
+
+        <button onclick="openModal('Partner With Us')" class="px-8 py-4 rounded-full bg-transparent hover:bg-white/10 text-white font-medium text-base border border-neutral-700 transition-colors cursor-pointer">
+          Partner With Us
+        </button>
+      </div>
+
+      <!-- Optional Subtle Next Taipei Event Callout Slot -->
+      <div class="mt-14 inline-block">
+        <button onclick="openModal('Join Next Taipei Event')" class="draft-slot-dark rounded-full px-5 py-2.5 font-mono text-xs text-neutral-300 hover:text-white transition cursor-pointer">
+          [Optional: Join our next event in Taipei — Add Event Name &amp; Date →]
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. MINIMALIST SINGLE-ROW FOOTER -->
+  <footer class="bg-obsidian text-neutral-400 border-t border-hairlineDark py-12">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+        <!-- 64px Transparent Geometric Ivy Logo + Location -->
+        <div class="flex items-center gap-4">
+          <div class="w-16 h-16 flex items-center justify-center shrink-0">
+            <svg class="w-full h-full text-ivy-500" viewBox="0 0 120 124" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ivy Startups Logo">
+              <g stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+                <polygon points="60,10 43,43 60,57" />
+                <polygon points="60,10 77,43 60,57" />
+                <polygon points="43,43 18,47 60,67 60,57" />
+                <polygon points="18,47 32,76 60,76 60,67" />
+                <polygon points="77,43 102,47 60,67 60,57" />
+                <polygon points="102,47 88,76 60,76 60,67" />
+                <polygon points="32,76 26,90 60,76" />
+                <polygon points="26,90 48,89 60,76" />
+                <polygon points="88,76 94,90 60,76" />
+                <polygon points="94,90 72,89 60,76" />
+                <polygon points="60,76 58,95 50,106 55,110 62,96 60,76" />
+              </g>
+            </svg>
+          </div>
+          <span class="text-white font-display font-semibold text-base">
+            Ivy Startups. Based in Taipei.
+          </span>
+        </div>
+
+        <!-- Links Placeholder + Language Switcher -->
+        <div class="flex flex-wrap items-center gap-6">
+          <div class="draft-slot-dark rounded-lg px-3.5 py-1.5 font-mono text-xs text-neutral-300">
+            [Add email, LinkedIn and other links.]
+          </div>
+
+          <div class="inline-flex items-center gap-1 font-mono text-xs">
+            <button onclick="setLangPreview('EN')" id="lang-EN" class="lang-btn px-2.5 py-1 rounded text-white font-semibold cursor-pointer">EN</button>
+            <span class="text-neutral-700">/</span>
+            <button onclick="setLangPreview('繁中')" id="lang-繁中" class="lang-btn px-2.5 py-1 rounded text-neutral-500 hover:text-white cursor-pointer">繁中</button>
+            <span class="text-neutral-700">/</span>
+            <button onclick="setLangPreview('日本語')" id="lang-日本語" class="lang-btn px-2.5 py-1 rounded text-neutral-500 hover:text-white cursor-pointer">日本語</button>
+          </div>
+        </div>
+      </div>
+
+      <p id="langNotice" class="hidden mt-6 font-mono text-xs text-ivy-400">
+        * Localization note: Traditional Chinese (繁中) &amp; Japanese (日本語) versions will be culturally adapted rather than literally translated.
+      </p>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE MULTI-PATHWAY APPLICATION / INQUIRY MODAL -->
+  <div id="actionModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="relative w-full max-w-lg rounded-2xl bg-white border border-hairline shadow-2xl p-7 sm:p-10">
+      <button onclick="closeModal()" aria-label="Close" class="absolute top-6 right-6 p-2 text-neutral-400 hover:text-obsidian transition cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- 56px Transparent Geometric Ivy Leaf Mark -->
+      <div class="flex items-center gap-3.5 mb-5">
+        <div class="w-14 h-14 flex items-center justify-center shrink-0">
+          <svg class="w-full h-full text-ivy-500" viewBox="0 0 120 124" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <g stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+              <polygon points="60,10 43,43 60,57" />
+              <polygon points="60,10 77,43 60,57" />
+              <polygon points="43,43 18,47 60,67 60,57" />
+              <polygon points="18,47 32,76 60,76 60,67" />
+              <polygon points="77,43 102,47 60,67 60,57" />
+              <polygon points="102,47 88,76 60,76 60,67" />
+              <polygon points="32,76 26,90 60,76" />
+              <polygon points="26,90 48,89 60,76" />
+              <polygon points="88,76 94,90 60,76" />
+              <polygon points="94,90 72,89 60,76" />
+              <polygon points="60,76 58,95 50,106 55,110 62,96 60,76" />
+            </g>
+          </svg>
+        </div>
+        <span class="font-mono text-xs uppercase tracking-widest text-ivy-600">IVY STARTUPS</span>
+      </div>
+
+      <h3 id="modalTitle" class="font-display font-bold text-2xl sm:text-3xl text-obsidian tracking-tight mb-2">
+        Apply to the Accelerator
+      </h3>
+      <p id="modalSubtitle" class="text-sm text-neutral-600 mb-6 leading-relaxed">
+        Tell us what you're building and which markets you're targeting.
+      </p>
+
+      <div class="mb-5">
+        <label class="block font-mono text-[11px] uppercase tracking-wider text-neutral-500 mb-1.5">Pathway</label>
+        <select id="modalTrackSelect" onchange="updateModalContext(this.value)" class="w-full rounded-xl border border-neutral-300 bg-alabaster px-3.5 py-2.5 text-sm font-medium text-obsidian focus:outline-none focus:border-ivy-500">
+          <option value="Apply to the Accelerator">Accelerator — Scale Your Startup</option>
+          <option value="Co-Found With Us">Venture Studio — Co-Found From Day One</option>
+          <option value="Pitch Us an Idea">Pitch Us an Idea — Early Concept</option>
+          <option value="Partner With Us">Partner With Us — Corporate / Investor / Mentor</option>
+          <option value="Join Next Taipei Event">Community — Next Taipei Pitch Event</option>
+        </select>
+      </div>
+
+      <form id="modalForm" onsubmit="handleFormSubmit(event)" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-medium text-neutral-700 mb-1">Your Name *</label>
+            <input type="text" required placeholder="Alex Chen" class="w-full rounded-xl border border-neutral-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-ivy-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-neutral-700 mb-1">Email *</label>
+            <input type="email" required placeholder="alex@company.com" class="w-full rounded-xl border border-neutral-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-ivy-500" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-neutral-700 mb-1">Company / LinkedIn URL</label>
+          <input type="text" placeholder="https://..." class="w-full rounded-xl border border-neutral-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-ivy-500" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-neutral-700 mb-1">Overview *</label>
+          <textarea rows="3" required placeholder="Share what you're building, your traction, or how we can collaborate." class="w-full rounded-xl border border-neutral-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-ivy-500"></textarea>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-full bg-obsidian hover:bg-ivy-600 text-white font-medium text-sm transition-colors cursor-pointer">
+          Submit
+        </button>
+      </form>
+
+      <div id="modalSuccess" class="hidden py-10 text-center">
+        <div class="w-12 h-12 rounded-full bg-ivy-500/15 text-ivy-600 flex items-center justify-center mx-auto mb-4">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <h4 class="font-display font-bold text-xl text-obsidian mb-2">Received</h4>
+        <p class="text-sm text-neutral-600 max-w-xs mx-auto mb-6">
+          Thank you. Our founding team in Taipei reviews every note directly and will follow up shortly.
+        </p>
+        <button onclick="closeModal()" class="px-6 py-2.5 rounded-full bg-obsidian text-white text-sm font-medium cursor-pointer">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE SCRIPTS -->
+  <script>
+    // Mobile Menu
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Draft Slots Visibility Toggle
+    function toggleDraftSlots() {
+      document.body.classList.toggle('hide-draft-slots');
+      const hidden = document.body.classList.contains('hide-draft-slots');
+      const dot = document.getElementById('draftDot');
+      const mDot = document.getElementById('mobileDraftDot');
+      if (dot) dot.style.opacity = hidden ? '0.25' : '1';
+      if (mDot) mDot.style.opacity = hidden ? '0.25' : '1';
+    }
+    document.getElementById('toggleDraftBtn')?.addEventListener('click', toggleDraftSlots);
+    document.getElementById('mobileDraftBtn')?.addEventListener('click', toggleDraftSlots);
+
+    // Interactive Market Switcher ("Our Unfair Advantage")
+    function setMarketView(view) {
+      const colJapan = document.getElementById('col-japan');
+      const colUs = document.getElementById('col-us');
+      const grid = document.getElementById('marketGrid');
+
+      document.querySelectorAll('.mkt-btn').forEach(btn => {
+        btn.classList.remove('bg-obsidian', 'text-white');
+        btn.classList.add('text-neutral-600');
+      });
+      const active = document.getElementById('mkt-' + view);
+      active.classList.add('bg-obsidian', 'text-white');
+      active.classList.remove('text-neutral-600');
+
+      if (view === 'both') {
+        grid.classList.add('lg:grid-cols-2');
+        colJapan.classList.remove('hidden');
+        colUs.classList.remove('hidden');
+      } else if (view === 'japan') {
+        grid.classList.remove('lg:grid-cols-2');
+        colJapan.classList.remove('hidden');
+        colUs.classList.add('hidden');
+      } else if (view === 'us') {
+        grid.classList.remove('lg:grid-cols-2');
+        colUs.classList.remove('hidden');
+        colJapan.classList.add('hidden');
+      }
+    }
+
+    // Modal Logic
+    const modal = document.getElementById('actionModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalSubtitle = document.getElementById('modalSubtitle');
+    const modalTrackSelect = document.getElementById('modalTrackSelect');
+    const modalForm = document.getElementById('modalForm');
+    const modalSuccess = document.getElementById('modalSuccess');
+
+    const subtitleMap = {
+      'Apply to the Accelerator': "Tell us about your startup, traction, and how we can help you scale into Japan or the U.S.",
+      'Co-Found With Us': "Share your background and the kind of problem you want to build from day one.",
+      'Pitch Us an Idea': "No finished product needed. Tell us about the problem you can't stop thinking about.",
+      'Partner With Us': "Connect with our Taipei, Tokyo, and U.S. team for enterprise pilots, co-investment, or mentorship.",
+      'Join Next Taipei Event': "Request an invitation to our next monthly founder pitch & networking event in Taipei."
+    };
+
+    function openModal(trackName) {
+      modalForm.classList.remove('hidden');
+      modalSuccess.classList.add('hidden');
+      modalForm.reset();
+      modalTrackSelect.value = trackName;
+      updateModalContext(trackName);
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function updateModalContext(trackName) {
+      modalTitle.textContent = trackName;
+      modalSubtitle.textContent = subtitleMap[trackName] || subtitleMap['Apply to the Accelerator'];
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+    });
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      modalForm.classList.add('hidden');
+      modalSuccess.classList.remove('hidden');
+    }
+
+    // Footer Language Preview
+    function setLangPreview(lang) {
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.remove('text-white', 'font-semibold');
+        btn.classList.add('text-neutral-500');
+      });
+      const active = document.getElementById('lang-' + lang);
+      active.classList.add('text-white', 'font-semibold');
+      active.classList.remove('text-neutral-500');
+
+      const notice = document.getElementById('langNotice');
+      notice.classList.toggle('hidden', lang === 'EN');
+    }
+
+    // Scroll Reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
